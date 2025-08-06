@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Palavra do Dia</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #fefefe;
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .container {
+        max-width: 600px;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+    }
+    h1 {
+        margin-bottom: 10px;
+        color: #2c3e50;
+    }
+    p.message {
+        font-size: 1.25em;
+        margin-top: 20px;
+        min-height: 90px;
+    }
+    button {
+        background-color: #2980b9;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        margin: 10px 5px 0 5px;
+        border-radius: 8px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+    button:hover {
+        background-color: #3498db;
+    }
+    #toggleTheme {
+        background-color: #27ae60;
+    }
+    #toggleTheme:hover {
+        background-color: #2ecc71;
+    }
+    /* Dark theme */
+    body.dark {
+        background-color: #121212;
+        color: #eee;
+    }
+    body.dark .container {
+        background: #1e1e1e;
+        box-shadow: 0 2px 12px rgba(255,255,255,0.1);
+    }
+    body.dark button {
+        background-color: #16a085;
+    }
+    body.dark button:hover {
+        background-color: #1abc9c;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>📖 Palavra do Dia</h1>
+    <p class="message" id="mensagem">Carregando mensagem...</p>
+    <button id="btnShare">Compartilhar no WhatsApp</button>
+    <button id="toggleTheme">Modo Escuro</button>
+</div>
+
+<script>
+const mensagens = [
+    "Salmo 23:1 - O Senhor é o meu pastor; nada me faltará.",
+    "Filipenses 4:13 - Posso todas as coisas naquele que me fortalece.",
+    "Isaías 41:10 - Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus.",
+    "Romanos 8:28 - Todas as coisas cooperam para o bem daqueles que amam a Deus.",
+    "Josué 1:9 - Sê forte e corajoso; não temas, nem te espantes.",
+    "Provérbios 3:5 - Confie no Senhor de todo o seu coração e não se apoie em seu próprio entendimento.",
+    "Mateus 11:28 - Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.",
+    "Salmo 46:1 - Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.",
+    "Jeremias 29:11 - Eu sei os planos que tenho para você, diz o Senhor, planos de paz e não de mal.",
+    "Hebreus 11:1 - A fé é a certeza daquilo que esperamos e a prova das coisas que não vemos.",
+    "Salmo 37:4 - Deleita-te também no Senhor, e ele te concederá o que deseja o teu coração.",
+    "Isaías 40:31 - Os que esperam no Senhor renovarão as suas forças.",
+    "João 3:16 - Porque Deus amou o mundo de tal maneira que deu seu Filho unigênito.",
+    "Romanos 12:12 - Alegrem-se na esperança, sejam pacientes na tribulação, perseverem na oração.",
+    "Salmo 119:105 - Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.",
+    "1 Coríntios 13:4 - O amor é paciente, o amor é bondoso.",
+    "Tiago 1:5 - Se algum de vocês tem falta de sabedoria, peça-a a Deus.",
+    "Salmo 34:18 - Perto está o Senhor dos que têm o coração quebrantado.",
+    "Filipenses 1:6 - Aquele que começou boa obra em vocês, há de completá-la.",
+    "2 Timóteo 1:7 - Deus não nos deu espírito de covardia, mas de poder, amor e equilíbrio.",
+    "Salmo 27:1 - O Senhor é a minha luz e a minha salvação; de quem terei medo?",
+    "Mateus 6:33 - Busquem primeiro o Reino de Deus e a sua justiça, e todas essas coisas lhes serão acrescentadas.",
+    "Salmo 103:2 - Bendiga o Senhor a minha alma e não se esqueça de nenhum de seus benefícios.",
+    "Romanos 15:13 - Que o Deus da esperança os encha de toda alegria e paz.",
+    "Isaías 26:3 - Tu conservarás em paz aquele cuja mente está firme em ti.",
+    "Efésios 6:10 - Sejam fortes no Senhor e no seu poderoso poder.",
+    "Salmo 91:2 - Direi do Senhor: Ele é o meu refúgio e a minha fortaleza.",
+    "João 14:27 - Deixo-vos a paz, a minha paz vos dou.",
+    "1 Pedro 5:7 - Lancem sobre ele toda a sua ansiedade, porque ele tem cuidado de vocês.",
+    "Romanos 5:8 - Deus demonstra seu amor por nós em que Cristo morreu por nós.",
+];
+
+function mostrarMensagem() {
+    const dia = new Date().getDate();
+    const index = (dia - 1) % mensagens.length;
+    document.getElementById("mensagem").textContent = mensagens[index];
+}
+
+function compartilharWhatsApp() {
+    const mensagem = document.getElementById("mensagem").textContent;
+    const url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(mensagem + " - #PalavraDoDia");
+    window.open(url, "_blank");
+}
+
+function toggleTema() {
+    document.body.classList.toggle("dark");
+    const btn = document.getElementById("toggleTheme");
+    if(document.body.classList.contains("dark")) {
+        btn.textContent = "Modo Claro";
+    } else {
+        btn.textContent = "Modo Escuro";
+    }
+}
+
+document.getElementById("btnShare").addEventListener("click", compartilharWhatsApp);
+document.getElementById("toggleTheme").addEventListener("click", toggleTema);
+
+mostrarMensagem();
+</script>
+</body>
+</html>
